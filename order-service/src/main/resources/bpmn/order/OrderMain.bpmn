@@ -12,7 +12,7 @@
     <bpmn:extensionElements>
       <camunda:executionListener class="com.example.order.listener.AuditListener" event="end" />
     </bpmn:extensionElements>
-    <bpmn:serviceTask id="ValidateOrder" name="Validate the order" camunda:asyncBefore="true" camunda:type="external" camunda:topic="validateOrder">
+    <bpmn:serviceTask id="ValidateOrder" name="Validate the order v2" camunda:asyncBefore="true" camunda:type="external" camunda:topic="validateOrder">
       <bpmn:extensionElements>
         <camunda:executionListener class="com.example.order.listener.AuditListener" event="start" />
         <camunda:executionListener class="com.example.order.listener.AuditListener" event="end" />
@@ -20,7 +20,7 @@
       <bpmn:incoming>Flow_om1</bpmn:incoming>
       <bpmn:outgoing>Flow_om2</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:serviceTask id="CheckFraud" name="Check for fraud" camunda:asyncBefore="true" camunda:type="external" camunda:topic="checkFraud">
+    <bpmn:serviceTask id="CheckFraud" name="Screen for fraud" camunda:asyncBefore="true" camunda:type="external" camunda:topic="screenFraud">
       <bpmn:extensionElements>
         <camunda:executionListener expression="${auditLog.record(execution)}" event="start" />
       </bpmn:extensionElements>
@@ -54,7 +54,7 @@
       <bpmn:outgoing>Flow_om7</bpmn:outgoing>
       <bpmn:outgoing>Flow_om8</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="NotifyCustomer" name="Notify the customer" camunda:type="external" camunda:topic="notifyCustomer">
+    <bpmn:serviceTask id="NotifyCustomer" name="Notify the client" camunda:type="external" camunda:topic="notifyCustomer">
       <bpmn:incoming>Flow_om7</bpmn:incoming>
       <bpmn:outgoing>Flow_om9</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -79,7 +79,7 @@
     <bpmn:sequenceFlow id="Flow_om5" sourceRef="Payment" targetRef="AwaitPayment" />
     <bpmn:sequenceFlow id="Flow_om6" sourceRef="AwaitPayment" targetRef="PaidGateway" />
     <bpmn:sequenceFlow id="Flow_om7" name="yes" sourceRef="PaidGateway" targetRef="NotifyCustomer">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paid}</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paid and not refunded}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_om8" name="no" sourceRef="PaidGateway" targetRef="CancelOrder" />
     <bpmn:sequenceFlow id="Flow_om9" sourceRef="NotifyCustomer" targetRef="OrderDone" />
