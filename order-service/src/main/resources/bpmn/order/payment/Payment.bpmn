@@ -13,7 +13,7 @@
       <bpmn:outgoing>Flow_p3</bpmn:outgoing>
       <bpmn:outgoing>Flow_p4</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="ChargeCustomer" name="Charge the customer" camunda:type="external" camunda:topic="chargeCustomerWithRetry">
+    <bpmn:serviceTask id="ChargeCustomer" name="Charge the client" camunda:type="external" camunda:topic="chargeCustomerWithRetry">
       <bpmn:incoming>Flow_p3</bpmn:incoming>
       <bpmn:outgoing>Flow_p5</bpmn:outgoing>
     </bpmn:serviceTask>

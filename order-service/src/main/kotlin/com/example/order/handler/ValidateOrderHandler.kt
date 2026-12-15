@@ -6,6 +6,7 @@ import org.camunda.bpm.client.task.ExternalTaskHandler
 import org.camunda.bpm.client.task.ExternalTaskService
 import org.springframework.stereotype.Component
 
+// Validates an incoming order before fraud screening.
 @Component
 @ExternalTaskSubscription("validateOrder")
 class ValidateOrderHandler(
