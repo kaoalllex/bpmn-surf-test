@@ -10,6 +10,7 @@ class ValidateOrderWorker(
     private val orderRepository: OrderRepository
 ) {
 
+    // Validates an incoming order before fraud screening.
     @JobWorker(type = "validate-order")
     fun validate(@Variable orderId: String): Map<String, Any> {
         val order = orderRepository.load(orderId)
