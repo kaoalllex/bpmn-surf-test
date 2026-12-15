@@ -20,7 +20,7 @@
     <bpmn:startEvent id="StartOrder" name="Order received">
       <bpmn:outgoing>Flow_1</bpmn:outgoing>
     </bpmn:startEvent>
-    <bpmn:serviceTask id="ValidateOrder" name="Validate the order">
+    <bpmn:serviceTask id="ValidateOrder" name="Validate the order v2">
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="validate-order" retries="3" />
         <zeebe:ioMapping>
@@ -35,7 +35,7 @@
     </bpmn:serviceTask>
     <bpmn:serviceTask id="ScreenFraud" name="Screen for fraud">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="screenFraud" retries="3" />
+        <zeebe:taskDefinition type="screen-fraud" retries="3" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_2</bpmn:incoming>
       <bpmn:outgoing>Flow_3</bpmn:outgoing>
@@ -71,7 +71,7 @@
       <bpmn:outgoing>Flow_yes</bpmn:outgoing>
       <bpmn:outgoing>Flow_no</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="NotifyCustomer" name="Notify the customer">
+    <bpmn:serviceTask id="NotifyCustomer" name="Notify the client">
       <bpmn:extensionElements>
         <zeebe:taskDefinition type="notify-customer" retries="3" />
         <zeebe:taskHeaders>
