@@ -6,13 +6,13 @@
         <inputExpression id="InputExpression_1" typeRef="integer"><text>amount</text></inputExpression>
       </input>
       <output id="Output_1" label="Discount" name="discount" typeRef="double" />
-      <rule id="Rule_1">
-        <inputEntry id="In_Rule_1"><text>&lt; 100</text></inputEntry>
-        <outputEntry id="Out_Rule_1"><text>0</text></outputEntry>
-      </rule>
       <rule id="Rule_2">
         <inputEntry id="In_Rule_2"><text>&gt;= 100</text></inputEntry>
         <outputEntry id="Out_Rule_2"><text>0.1</text></outputEntry>
+      </rule>
+      <rule id="Rule_1">
+        <inputEntry id="In_Rule_1"><text>&lt; 100</text></inputEntry>
+        <outputEntry id="Out_Rule_1"><text>0</text></outputEntry>
       </rule>
       <rule id="Rule_3">
         <inputEntry id="In_Rule_3"><text>&gt;= 1000</text></inputEntry>
