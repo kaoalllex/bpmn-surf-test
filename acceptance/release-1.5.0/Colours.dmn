@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/" id="Definitions_1" name="discount" namespace="http://camunda.org/schema/1.0/dmn">
+  <decision id="Decision_1" name="Discount">
+    <decisionTable id="DecisionTable_1" hitPolicy="FIRST">
+      <input id="Input_1" label="Amount">
+        <inputExpression id="InputExpression_1" typeRef="integer"><text>amount</text></inputExpression>
+      </input>
+      <output id="Output_1" label="Discount" name="discount" typeRef="double" />
+      <rule id="Rule_1">
+        <inputEntry id="In_Rule_1"><text>&lt; 100</text></inputEntry>
+        <outputEntry id="Out_Rule_1"><text>0</text></outputEntry>
+      </rule>
+      <rule id="Rule_2">
+        <inputEntry id="In_Rule_2"><text>&gt;= 100</text></inputEntry>
+        <outputEntry id="Out_Rule_2"><text>0.1</text></outputEntry>
+      </rule>
+      <rule id="Rule_Old">
+        <inputEntry id="In_Rule_Old"><text>&gt;= 1000</text></inputEntry>
+        <outputEntry id="Out_Rule_Old"><text>0.2</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>
