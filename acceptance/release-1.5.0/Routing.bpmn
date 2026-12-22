@@ -8,27 +8,27 @@
     <bpmn:startEvent id="StartEvent_1" name="Order received"><bpmn:outgoing>Flow_Start</bpmn:outgoing></bpmn:startEvent>
     <bpmn:serviceTask id="Task_Check" name="Check the order" camunda:type="external" camunda:topic="check-order"><bpmn:incoming>Flow_Start</bpmn:incoming><bpmn:outgoing>Flow_Check</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:exclusiveGateway id="Gateway_Order" name="Amount?"><bpmn:incoming>Flow_Check</bpmn:incoming><bpmn:outgoing>Flow_O1</bpmn:outgoing><bpmn:outgoing>Flow_O2</bpmn:outgoing></bpmn:exclusiveGateway>
-    <bpmn:exclusiveGateway id="Gateway_Default" name="Speed?" default="Flow_D1"><bpmn:incoming>Flow_O1</bpmn:incoming><bpmn:outgoing>Flow_D1</bpmn:outgoing><bpmn:outgoing>Flow_D2</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_Default" name="Speed?" default="Flow_D2"><bpmn:incoming>Flow_O1</bpmn:incoming><bpmn:outgoing>Flow_D1</bpmn:outgoing><bpmn:outgoing>Flow_D2</bpmn:outgoing></bpmn:exclusiveGateway>
     <bpmn:serviceTask id="Task_Fast" name="Ship by courier" camunda:type="external" camunda:topic="ship-courier"><bpmn:incoming>Flow_D1</bpmn:incoming><bpmn:outgoing>Flow_S1</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:serviceTask id="Task_Slow" name="Ship by post" camunda:type="external" camunda:topic="ship-post"><bpmn:incoming>Flow_D2</bpmn:incoming></bpmn:serviceTask>
     <bpmn:serviceTask id="Task_Review" name="Review the order" camunda:type="external" camunda:topic="review-order"><bpmn:incoming>Flow_O2</bpmn:incoming><bpmn:outgoing>Flow_Retarget</bpmn:outgoing></bpmn:serviceTask>
-    <bpmn:serviceTask id="Task_A" name="Approve" camunda:type="external" camunda:topic="approve-order"><bpmn:incoming>Flow_Retarget</bpmn:incoming><bpmn:outgoing>Flow_S2</bpmn:outgoing></bpmn:serviceTask>
-    <bpmn:serviceTask id="Task_B" name="Reject" camunda:type="external" camunda:topic="reject-order"></bpmn:serviceTask>
-    <bpmn:subProcess id="Sub_1" name="Prepare"><bpmn:incoming>Flow_S1</bpmn:incoming><bpmn:serviceTask id="Task_Keep1" name="Collect documents" camunda:type="external" camunda:topic="collect-documents"></bpmn:serviceTask><bpmn:serviceTask id="Task_Moved" name="Archive documents" camunda:type="external" camunda:topic="archive-documents"></bpmn:serviceTask></bpmn:subProcess>
-    <bpmn:subProcess id="Sub_2" name="Deliver"><bpmn:incoming>Flow_S2</bpmn:incoming><bpmn:serviceTask id="Task_Keep2" name="Send documents" camunda:type="external" camunda:topic="send-documents"></bpmn:serviceTask></bpmn:subProcess>
+    <bpmn:serviceTask id="Task_A" name="Approve" camunda:type="external" camunda:topic="approve-order"><bpmn:outgoing>Flow_S2</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_B" name="Reject" camunda:type="external" camunda:topic="reject-order"><bpmn:incoming>Flow_Retarget</bpmn:incoming></bpmn:serviceTask>
+    <bpmn:subProcess id="Sub_1" name="Prepare"><bpmn:incoming>Flow_S1</bpmn:incoming><bpmn:serviceTask id="Task_Keep1" name="Collect documents" camunda:type="external" camunda:topic="collect-documents"></bpmn:serviceTask></bpmn:subProcess>
+    <bpmn:subProcess id="Sub_2" name="Deliver"><bpmn:incoming>Flow_S2</bpmn:incoming><bpmn:serviceTask id="Task_Keep2" name="Send documents" camunda:type="external" camunda:topic="send-documents"></bpmn:serviceTask><bpmn:serviceTask id="Task_Moved" name="Archive documents" camunda:type="external" camunda:topic="archive-documents"></bpmn:serviceTask></bpmn:subProcess>
     <bpmn:sequenceFlow id="Flow_Start" sourceRef="StartEvent_1" targetRef="Task_Check" />
     <bpmn:sequenceFlow id="Flow_Check" sourceRef="Task_Check" targetRef="Gateway_Order" />
-    <bpmn:sequenceFlow id="Flow_O1" sourceRef="Gateway_Order" targetRef="Gateway_Default"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${amount > 1000}</bpmn:conditionExpression></bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_O2" sourceRef="Gateway_Order" targetRef="Task_Review"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${amount > 500}</bpmn:conditionExpression></bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_O1" sourceRef="Gateway_Order" targetRef="Gateway_Default"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${amount > 1000}</bpmn:conditionExpression></bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_D1" sourceRef="Gateway_Default" targetRef="Task_Fast" />
     <bpmn:sequenceFlow id="Flow_D2" sourceRef="Gateway_Default" targetRef="Task_Slow" />
-    <bpmn:sequenceFlow id="Flow_Retarget" sourceRef="Task_Review" targetRef="Task_A" />
+    <bpmn:sequenceFlow id="Flow_Retarget" sourceRef="Task_Review" targetRef="Task_B" />
     <bpmn:sequenceFlow id="Flow_S1" sourceRef="Task_Fast" targetRef="Sub_1" />
     <bpmn:sequenceFlow id="Flow_S2" sourceRef="Task_A" targetRef="Sub_2" />
   </bpmn:process>
   <bpmn:process id="Process_Second" isExecutable="true">
     <bpmn:startEvent id="StartEvent_2" name="Invoice due"><bpmn:outgoing>Flow_Second1</bpmn:outgoing></bpmn:startEvent>
-    <bpmn:serviceTask id="Task_Second" name="Send the invoice" camunda:type="external" camunda:topic="second"><bpmn:incoming>Flow_Second1</bpmn:incoming><bpmn:outgoing>Flow_Second2</bpmn:outgoing></bpmn:serviceTask>
+    <bpmn:serviceTask id="Task_Second" name="Send the invoice" camunda:type="external" camunda:topic="second-v2"><bpmn:incoming>Flow_Second1</bpmn:incoming><bpmn:outgoing>Flow_Second2</bpmn:outgoing></bpmn:serviceTask>
     <bpmn:endEvent id="EndEvent_2" name="Invoiced"><bpmn:incoming>Flow_Second2</bpmn:incoming></bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_Second1" sourceRef="StartEvent_2" targetRef="Task_Second" />
     <bpmn:sequenceFlow id="Flow_Second2" sourceRef="Task_Second" targetRef="EndEvent_2" />
@@ -50,7 +50,7 @@
       <bpmndi:BPMNShape id="Task_Keep1_di" bpmnElement="Task_Keep1"><dc:Bounds x="940" y="150" width="100" height="80" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Sub_2_di" bpmnElement="Sub_2" isExpanded="true"><dc:Bounds x="920" y="320" width="260" height="180" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_Keep2_di" bpmnElement="Task_Keep2"><dc:Bounds x="940" y="370" width="100" height="80" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Task_Moved_di" bpmnElement="Task_Moved"><dc:Bounds x="1060" y="150" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Moved_di" bpmnElement="Task_Moved"><dc:Bounds x="1060" y="370" width="100" height="80" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="StartEvent_2_di" bpmnElement="StartEvent_2"><dc:Bounds x="220" y="672" width="36" height="36" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Task_Second_di" bpmnElement="Task_Second"><dc:Bounds x="300" y="650" width="100" height="80" /></bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="EndEvent_2_di" bpmnElement="EndEvent_2"><dc:Bounds x="450" y="672" width="36" height="36" /></bpmndi:BPMNShape>
@@ -60,7 +60,7 @@
       <bpmndi:BPMNEdge id="Flow_O2_di" bpmnElement="Flow_O2"><di:waypoint x="475" y="265" /><di:waypoint x="475" y="390" /><di:waypoint x="570" y="390" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_D1_di" bpmnElement="Flow_D1"><di:waypoint x="595" y="215" /><di:waypoint x="595" y="140" /><di:waypoint x="690" y="140" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_D2_di" bpmnElement="Flow_D2"><di:waypoint x="620" y="240" /><di:waypoint x="690" y="240" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_Retarget_di" bpmnElement="Flow_Retarget"><di:waypoint x="670" y="390" /><di:waypoint x="725" y="390" /><di:waypoint x="725" y="340" /><di:waypoint x="780" y="340" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Retarget_di" bpmnElement="Flow_Retarget"><di:waypoint x="670" y="390" /><di:waypoint x="725" y="390" /><di:waypoint x="725" y="450" /><di:waypoint x="780" y="450" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_S1_di" bpmnElement="Flow_S1"><di:waypoint x="790" y="140" /><di:waypoint x="920" y="140" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_S2_di" bpmnElement="Flow_S2"><di:waypoint x="880" y="340" /><di:waypoint x="920" y="340" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_Second1_di" bpmnElement="Flow_Second1"><di:waypoint x="256" y="690" /><di:waypoint x="300" y="690" /></bpmndi:BPMNEdge>
