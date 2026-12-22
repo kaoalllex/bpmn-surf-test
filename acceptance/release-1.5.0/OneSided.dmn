@@ -8,14 +8,13 @@
       <output id="Output_1" label="Discount" name="discount" typeRef="double" />
       <annotation name="Notes" />
       <rule id="Rule_1">
-        <description>small order</description>
         <inputEntry id="In_Rule_1"><text>&lt; 100</text></inputEntry>
         <outputEntry id="Out_Rule_1"><text>0</text></outputEntry>
       </rule>
       <rule id="Rule_2">
         <inputEntry id="In_Rule_2"><text>&gt;= 100</text></inputEntry>
         <outputEntry id="Out_Rule_2"><text>0.1</text></outputEntry>
-        <annotationEntry><text>ask sales</text></annotationEntry>
+        <annotationEntry><text>agreed with sales</text></annotationEntry>
       </rule>
     </decisionTable>
   </decision>
