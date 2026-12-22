@@ -8,15 +8,15 @@
       <output id="Output_1" label="Discount" name="discount" typeRef="double" />
       <rule id="Rule_1">
         <inputEntry id="In_Rule_1"><text>&lt; 100</text></inputEntry>
-        <outputEntry id="Out_Rule_1"><text>0</text></outputEntry>
+        <outputEntry id="Out_Rule_1"><text>0.05</text></outputEntry>
       </rule>
       <rule id="Rule_2">
         <inputEntry id="In_Rule_2"><text>&gt;= 100</text></inputEntry>
         <outputEntry id="Out_Rule_2"><text>0.1</text></outputEntry>
       </rule>
-      <rule id="Rule_Old">
-        <inputEntry id="In_Rule_Old"><text>&gt;= 1000</text></inputEntry>
-        <outputEntry id="Out_Rule_Old"><text>0.2</text></outputEntry>
+      <rule id="Rule_New">
+        <inputEntry id="In_Rule_New"><text>&gt;= 5000</text></inputEntry>
+        <outputEntry id="Out_Rule_New"><text>0.3</text></outputEntry>
       </rule>
     </decisionTable>
   </decision>
